@@ -16,9 +16,10 @@ export function Dashboard() {
     useEffect(() => {
 
         async function fetchData() {
+            const token = localStorage.getItem("token");
 
             try {
-                const data = await getCarbonIntensity();
+                const data = await getCarbonIntensity(token);
 
                 setCarbonData(data);
 

@@ -1,6 +1,9 @@
 import requests
 from datetime import datetime, timedelta, timezone
 
+def get_outward_postcode(postcode):
+    return postcode.split()[0]
+
 def get_time_range():
     now = datetime.now(timezone.utc)
 
@@ -12,15 +15,25 @@ def get_time_range():
 
     return start, end
 
-def fetch_carbon_intensity():
+def fetch_carbon_intensity(postcode):
     start, end = get_time_range()
 
-    url = f"https://api.carbonintensity.org.uk/intensity/{start}/{end}"
+    if not postcode or not postcode.strip():
+        url = f"https://api.carbonintensity.org.uk/intensity/{start}/{end}"
+    else:
+        outward_postcode = get_outward_postcode(postcode)
+        url = f"https://api.carbonintensity.org.uk/regional/intensity/{start}/{end}/postcode/{outward_postcode}"
 
     response = requests.get(url, timeout=10)
     response.raise_for_status()
 
     return response.json()
+
+# Carbon intensity with postcode. Combine with above (if/else) when ready
+
+def fetch_carbon_intensity_postcode(postcode):
+
+    return
 
 TARIFF_NAME = "Agile Octopus (London - Region C)"
 OCTOPUS_AGILE_URL = (
@@ -56,3 +69,5 @@ def fetch_electricity_prices():
         "tariff": TARIFF_NAME,
         "prices": prices,
     }
+
+

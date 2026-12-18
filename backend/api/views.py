@@ -8,8 +8,12 @@ from .services import fetch_carbon_intensity, fetch_electricity_prices
 
 @api_view(["GET"])
 def get_carbon_intensity(request):
+
+    # Add a try/except logic in case the user doesn't have a UserProfile subclass
+    postcode = request.user.profile.postcode
+
     try:
-        data = fetch_carbon_intensity()
+        data = fetch_carbon_intensity(postcode)
 
         return Response(data)
 

@@ -1,6 +1,6 @@
 
 export function CarbonIntensity(props) {
-
+// Make sure carbon intensity names the postcode/region
     return (
         <div className="card shadow-sm text-center p-4">
             <h2>Carbon Intensity</h2>
