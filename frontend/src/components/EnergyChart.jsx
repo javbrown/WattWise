@@ -50,7 +50,7 @@ function CustomTooltip({ active, payload, label, showCarbon, showPrice }) {
     );
 }
 
-export function EnergyChart({ carbonPeriods = [], electricityPrices = [] }) {
+export function EnergyChart({ carbonPeriods = [], electricityPrices = [], regionName }) {
     const [visibleSeries, setVisibleSeries] = useState("both"); // "both" | "carbon" | "price"
     const [viewMode, setViewMode] = useState("relative"); // "relative" | "actual"
 
@@ -224,7 +224,7 @@ export function EnergyChart({ carbonPeriods = [], electricityPrices = [] }) {
                                 dataKey={
                                     viewMode === "relative" ? "carbonPct" : "carbon"
                                 }
-                                name="Carbon Intensity"
+                                name={regionName ? `Carbon Intensity ${regionName}` : "Carbon Intensity"}
                                 stroke="#198754"
                                 strokeWidth={2}
                                 dot={false}

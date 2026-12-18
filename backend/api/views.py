@@ -5,12 +5,17 @@ from rest_framework import status
 # from rest_framework.permissions import IsAuthenticated - use this when protecting any user information
 from .serializer import RegisterSerializer
 from .services import fetch_carbon_intensity, fetch_electricity_prices
+from .models import UserProfile
+
 
 @api_view(["GET"])
 def get_carbon_intensity(request):
 
-    # Add a try/except logic in case the user doesn't have a UserProfile subclass
-    postcode = request.user.profile.postcode
+    try:
+        # Add a try/except logic in case the user doesn't have a UserProfile subclas
+            postcode = request.user.profile.postcode
+    except UserProfile.DoesNotExist:
+        postcode = ""
 
     try:
         data = fetch_carbon_intensity(postcode)

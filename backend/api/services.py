@@ -17,8 +17,9 @@ def get_time_range():
 
 def fetch_carbon_intensity(postcode):
     start, end = get_time_range()
+    is_regional = bool(postcode and postcode.strip())
 
-    if not postcode or not postcode.strip():
+    if not is_regional:
         url = f"https://api.carbonintensity.org.uk/intensity/{start}/{end}"
     else:
         outward_postcode = get_outward_postcode(postcode)
@@ -27,7 +28,16 @@ def fetch_carbon_intensity(postcode):
     response = requests.get(url, timeout=10)
     response.raise_for_status()
 
-    return response.json()
+    payload = response.json()
+
+    if not is_regional:
+        slots = payload["data"]
+        region_name = None
+    else:
+        slots = payload["data"]["data"]
+        region_name = payload["data"]["shortname"]
+
+    return {"data": slots, "region": region_name}
 
 # Carbon intensity with postcode. Combine with above (if/else) when ready
 

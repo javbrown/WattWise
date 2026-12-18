@@ -34,6 +34,7 @@ export function Dashboard() {
                 });
 
                 setSelectedPeriod(currentPeriod || data.data[0]);
+                
 
             } catch (error) {
                 console.error(error);
@@ -63,12 +64,14 @@ export function Dashboard() {
             new Date(selectedPeriod.from).getTime()
     );
 
+    const regionName = carbonData.region
+
     return (
         <>
         <NavBar/>
         <div className="container mt-5">
 
-            <CarbonIntensity period={selectedPeriod} />
+            <CarbonIntensity period={selectedPeriod} regionName={regionName} />
 
             <div className="my-4">
                 <ElectricityPrice
@@ -86,6 +89,7 @@ export function Dashboard() {
 
             <EnergyChart
                 carbonPeriods={carbonData.data}
+                regionName={regionName}
                 electricityPrices={electricityData?.prices || []}
             />
 
