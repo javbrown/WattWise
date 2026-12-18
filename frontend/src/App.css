@@ -145,6 +145,15 @@
     text-decoration: underline;
 }
 
+.required-fields {
+    color: red;
+    font-size: 0.85rem;
+}
+
+.required {
+    color: red;
+}
+
 /* ERROR MESSAGE STYLING */
 .error-message {
   margin: 0;

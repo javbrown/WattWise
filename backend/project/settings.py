@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'api',
 ]
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

@@ -2,8 +2,44 @@ import { registerUser, userLogin } from "../../services/userServices";
 
 
 describe("registerUser", () => {
-    // successful registration
+    // successful registration with postcode
     test("returns message when request is successful", async () => {
+
+        const mockData = {
+                message: "Account created successfully!"
+            };
+
+        global.fetch = jest.fn(() =>
+            Promise.resolve({
+                ok: true,
+                json: () => Promise.resolve(mockData)
+            })
+        );
+
+        const result = await registerUser("testuser", "test@example.com", "TeamApollo1234", "EC2A 4AP");
+
+        expect(fetch).toHaveBeenCalledWith(
+            "http://127.0.0.1:8000/api/register/",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: "testuser",
+                    email: "test@example.com",
+                    password: "TeamApollo1234",
+                    postcode: "EC2A 4AP"
+                })
+            }
+        );
+
+        expect(result.data).toEqual(mockData);
+        expect(result.response.ok).toBe(true);
+    });
+
+    // successful registration without postcode
+    test("returns message when request is successful, no postcode", async () => {
 
         const mockData = {
                 message: "Account created successfully!"
@@ -28,7 +64,8 @@ describe("registerUser", () => {
                 body: JSON.stringify({
                     username: "testuser",
                     email: "test@example.com",
-                    password: "TeamApollo1234"
+                    password: "TeamApollo1234", 
+                    postcode: ""
                 })
             }
         );
@@ -52,7 +89,7 @@ describe("registerUser", () => {
             })
         );
 
-        const result = await registerUser("testuser", "test@example.com", "TeamApollo1234");
+        const result = await registerUser("testuser", "test@example.com", "TeamApollo1234", "EC2A 4AP");
 
         expect(fetch).toHaveBeenCalledWith(
             "http://127.0.0.1:8000/api/register/",
@@ -64,7 +101,8 @@ describe("registerUser", () => {
                 body: JSON.stringify({
                     username: "testuser",
                     email: "test@example.com",
-                    password: "TeamApollo1234"
+                    password: "TeamApollo1234",
+                    postcode: "EC2A 4AP"
                 })
             }
         );

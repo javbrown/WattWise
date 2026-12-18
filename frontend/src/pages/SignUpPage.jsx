@@ -5,11 +5,18 @@ import { registerUser } from "../services/userServices";
 export function SignUpPage() {
     const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
+    const [postcode, setPostcode] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [error, setError] = useState("");
     
     const navigate = useNavigate();
+
+    // helper function to check if postcode is valid
+    const isValidPostcode = (postcode) => {
+        const postcodeRegex = /^([A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2})$/i;
+        return postcodeRegex.test(postcode.trim())
+    };
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -17,13 +24,18 @@ export function SignUpPage() {
         setError("");
 
         if (!username.trim() || !email.trim() || !password.trim() || !confirmPassword.trim()) {
-            setError("All details are required!");
+            setError("Username, email and password are all required!");
             return;
         }
 
         const pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
             if (!pattern.test(email)) {
             setError("Invalid email format!");
+            return;
+        }
+
+        if (postcode.trim() && !isValidPostcode(postcode)) {
+            setError("Please enter a valid UK postcode!");
             return;
         }
 
@@ -49,7 +61,8 @@ export function SignUpPage() {
             const { response, data } = await registerUser(
                 username,
                 email,
-                password
+                password,
+                postcode
             );
 
             if (response.ok) {
@@ -59,6 +72,7 @@ export function SignUpPage() {
                     data.email?.[0] ||
                     data.username?.[0] ||
                     data.password?.[0] ||
+                    data.postcode?.[0] ||
                     "Something went wrong, please try again."
                 );
             }
@@ -75,29 +89,39 @@ export function SignUpPage() {
                     <h2>Sign Up for WattWise</h2>
                     {error && <p className="error-message">{error}</p>}
                     <form className="form" onSubmit={handleSubmit}>
-                        <label htmlFor="username">Username:</label>
+                        <p className="required-fields">
+                            <span className="required">*</span> Required fields
+                        </p>
+                        <label htmlFor="username">Username <span className="required">*</span></label>
                         <input
                             id="username"
                             type="text"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
                         />
-                        <label htmlFor="email">Email:</label>
+                        <label htmlFor="email">Email <span className="required">*</span></label>
                         <input
                             id="email"
                             type="email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                         />
+                        <label htmlFor="postcode">Postcode</label>
+                        <input
+                            id="postcode"
+                            type="text"
+                            value={postcode}
+                            onChange={(e) => setPostcode(e.target.value)}
+                        />
                         <div className="password-row">
-                            <label htmlFor="password">Password:</label>
+                            <label htmlFor="password">Password <span className="required">*</span></label>
                             <input
                                 id="password"
                                 type="password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                             />
-                            <label htmlFor="confirm-password">Retype password:</label>
+                            <label htmlFor="confirm-password">Retype password <span className="required">*</span></label>
                             <input
                                 id="confirm-password"
                                 type="password"

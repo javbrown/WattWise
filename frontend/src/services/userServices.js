@@ -1,6 +1,6 @@
 import { BACKEND_URL } from "../config";
 
-export async function registerUser(username, email, password) {
+export async function registerUser(username, email, password, postcode = "") {
     const response = await fetch(`${BACKEND_URL}/api/register/`, {
         method: "POST",
         headers: {
@@ -9,7 +9,8 @@ export async function registerUser(username, email, password) {
         body: JSON.stringify({
             username: username,
             email: email,
-            password: password
+            password: password, 
+            postcode: postcode
         })
     });
     
